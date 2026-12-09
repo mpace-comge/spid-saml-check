@@ -292,7 +292,14 @@ app.listen(httpPort, process.env.SPID_BIND_HOST || "127.0.0.1", () => {
             throw new Error("EntityID non specificato");
 
         fs.copyFileSync("../" + config_dir.DATA + "/" + config_dir.BOOTSTRAP + "/" + filename, getEntityDir(entityID) + "/sp-metadata.xml");
-        database.setMetadata("validator", "000", entityID, "000", "main", entityID, xml);
+        const externalCodes = {
+          "https://localhost:3443": "000",
+          "https://localhost:3443/cie": "001",
+          "https://localhost:3444": "002",
+          "https://localhost:3444/cie": "003"
+        };
+
+        database.setMetadata("validator", "000", entityID, externalCodes[entityID] || entityID, "main", entityID, xml);
         }, function (err) {
         console.error("Could not bootstrap initial SP metadata: ", err);
         });
