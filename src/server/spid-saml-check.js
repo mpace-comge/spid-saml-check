@@ -281,7 +281,7 @@ app.use((err, req, res, next) => {
 // start
 if(useHttps) app = https.createServer(httpsCredentials, app);
 
-app.listen(httpPort, () => {
+app.listen(httpPort, process.env.SPID_BIND_HOST || "127.0.0.1", () => {
     // import
     if (fs.existsSync("../" + config_dir.DATA + "/" + config_dir.BOOTSTRAP)) {
         Utility.readFiles("../" + config_dir.DATA + "/" + config_dir.BOOTSTRAP, function (filename, xml) {
