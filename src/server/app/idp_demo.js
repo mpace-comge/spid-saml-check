@@ -592,7 +592,7 @@ module.exports = function(app, checkAuthorisation, getEntityDir, sendLogoutRespo
             else if(sign_assertion && sign_response)    mode = SIGN_MODE.SIGN_RESPONSE_ASSERTION;
 
             let sign_credentials = (testResponse.sign_credentials!=null)? 
-                testResponse.sign_credentials : config_idp.credentials[0];
+                testResponse.sign_credentials : config_demo.credentials[0];
             signer = new Signer(sign_credentials);
             
             signed = signer.sign(signed, mode); 
@@ -684,7 +684,7 @@ module.exports = function(app, checkAuthorisation, getEntityDir, sendLogoutRespo
             else if(sign_assertion && sign_response)    mode = SIGN_MODE.SIGN_RESPONSE_ASSERTION;
 
             let sign_credentials = (testResponse.sign_credentials!=null)? 
-                testResponse.sign_credentials : config_idp.credentials[0];
+                testResponse.sign_credentials : config_demo.credentials[0];
             signer = new Signer(sign_credentials);
             
             signed = signer.sign(signed, mode); 
