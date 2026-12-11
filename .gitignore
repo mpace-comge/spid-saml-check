@@ -33,3 +33,6 @@ compilation-stats.json
 
 # database
 src/config/database.sqlite
+
+!/src/client/package-lock.json
+!/src/server/package-lock.json
